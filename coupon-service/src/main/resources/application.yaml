@@ -1,0 +1,71 @@
+server:
+  port: 8081
+  
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+hibernate.query.mode: loose
+hibernate.query.cache: true
+hibernate.jdbc.batch_size: 100
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:9090
+        #流控规则 名称是自己取的, 见名知意就好了
+        datasource:
+          flow:
+            nacos:
+              server-addr: localhost:8848
+              dataId: ${spring.application.name}-flow-rules
+              groupId: SENTINEL_GROUP
+              rule-type: flow
+          #降级规则
+          degrade:
+            nacos:
+              server-addr: localhost:8848
+              dataId: ${spring.application.name}-degrade-rules
+              groupId: SENTINEL_GROUP
+              rule-type: degrade
+          # 系统规则
+          system:
+            nacos:
+              server-addr: localhost:8848
+              dataId: ${spring.application.name}-system-rules
+              groupId: SENTINEL_GROUP
+              rule-type: system
+          # 授权规则
+          authority:
+            nacos:
+              server-addr: localhost:8848
+              dataId: ${spring.application.name}-authority-rules
+              groupId: SENTINEL_GROUP
+              rule-type: authority
+          # 热点参数
+          param-flow:
+            nacos:
+              server-addr: localhost:8848
+              dataId: ${spring.application.name}-param-flow-rules
+              groupId: SENTINEL_GROUP
+              rule-type: param-flow
+seata:
+  application-id: ${spring.application.name}
+  tx-service-group: default_tx_group
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: localhost:8848
+      namespace:
+      group: SEATA_GROUP
+      cluster: default
+  config:
+    type: nacos
+    nacos:
+      server-addr: localhost:8848
+      group: SEATA_GROUP
+      data-id: seataServer.properties
+#  data-source-proxy-mode: XA
