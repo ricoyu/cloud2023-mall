@@ -47,7 +47,9 @@
     </appender>
 
     <!--<logger name="org.hibernate.SQL" level="DEBUG"/>-->
-    <logger name="org.hibernate.type.descriptor.sql" level="TRACE"/>
+    <logger name="org.hibernate.SQL" level="DEBUG"/>
+    <logger name="org.hibernate.orm.jdbc.bind" level="TRACE"/>
+    <logger name="org.hibernate.engine.jdbc.spi.SqlStatementLogger" level="DEBUG"/>
 
     <!-- 根日志记录器，输出到控制台和滚动文件 -->
     <root level="info">
